@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSP - Digital Literacy & Cyber Security Survey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Admin Panel Control Area -->
+    <div class="admin-panel">
+        <span id="survey-count">Surveys Stored: 0</span>
+        <button onclick="downloadCSV()" class="btn-admin">Download CSV</button>
+        <button onclick="clearData()" class="btn-danger">Clear Stored Data</button>
+    </div>
+
+    <div class="form-container">
+        <!-- Header Section -->
+        <header>
+            <h2>NRI INSTITUTE OF TECHNOLOGY (AUTONOMOUS)</h2>
+            <h3>DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING</h3>
+            <p class="project-title">COMMUNITY SERVICE PROJECT: DIGITAL LITERACY & CYBER SECURITY STATUS</p>
+            <p class="location">Location Field-Work: Chiluvuru</p>
+        </header>
+
+        <form id="surveyForm" onsubmit="handleFormSubmit(event)">
+            
+            <!-- SECTION 1: RESIDENT METRICS -->
+            <div class="form-section active" id="section-1">
+                <h4>SECTION 1: RESIDENT METRICS</h4>
+                
+                <div class="input-group">
+                    <label for="doorNo">1.1 Household ID / Door Number <span class="required">*</span></label>
+                    <input type="text" id="doorNo" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="respondentName">1.2 Name of Respondent <span class="required">*</span></label>
+                    <input type="text" id="respondentName" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="respondentAge">1.2 Age of Respondent <span class="required">*</span></label>
+                    <input type="number" id="respondentAge" min="1" max="120" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="education">1.3 Education Level</label>
+                    <select id="education">
+                        <option value="Illiterate">Illiterate</option>
+                        <option value="Primary School">Primary School</option>
+                        <option value="High School">High School</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Graduate">Graduate</option>
+                        <option value="Post-Graduate">Post-Graduate</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="occupation">1.3 Primary Occupation</label>
+                    <input type="text" id="occupation" placeholder="e.g. Farming, Business, Housewife">
+                </div>
+            </div>
+
+            <!-- SECTION 2: INFRASTRUCTURE & INTERNET PENETRATION -->
+            <div class="form-section" id="section-2">
+                <h4>SECTION 2: INFRASTRUCTURE & INTERNET PENETRATION</h4>
+
+                <div class="input-group">
+                    <label for="smartphones">2.1 Number of Active Smartphones in Household</label>
+                    <input type="number" id="smartphones" min="0" default="0">
+                </div>
+
+                <div class="input-group">
+                    <label>2.2 Primary Source of Internet (Select all that apply)</label>
+                    <label class="checkbox-label"><input type="checkbox" name="internetSource" value="Mobile Data"> Mobile Data</label>
+                    <label class="checkbox-label"><input type="checkbox" name="internetSource" value="Local Wi-Fi"> Local Wi-Fi</label>
+                </div>
+
+                <div class="input-group">
+                    <label for="screenTime">2.3 Daily Screen Time: <span id="hoursDisplay">4</span> Hours</label>
+                    <input type="range" id="screenTime" min="0" max="12" value="4" oninput="updateSliderDisplay(this.value)">
+                </div>
+
+                <div class="input-group">
+                    <label>2.3 Primary Apps Used</label>
+                    <label class="checkbox-label"><input type="checkbox" name="appsUsed" value="WhatsApp"> WhatsApp</label>
+                    <label class="checkbox-label"><input type="checkbox" name="appsUsed" value="Facebook"> Facebook</label>
+                    <label class="checkbox-label"><input type="checkbox" name="appsUsed" value="Instagram"> Instagram</label>
+                    <label class="checkbox-label"><input type="checkbox" name="appsUsed" value="YouTube"> YouTube</label>
+                    <label class="checkbox-label"><input type="checkbox" name="appsUsed" value="Public Utilities"> Public Utilities / Apps</label>
+                </div>
+            </div>
+
+            <!-- SECTION 3: FINANCIAL TECH & E-GOVERNANCE ADOPTION -->
+            <div class="form-section" id="section-3">
+                <h4>SECTION 3: FINANCIAL TECH & E-GOVERNANCE ADOPTION</h4>
+
+                <div class="input-group">
+                    <label for="upiFrequency">3.1 Frequency of UPI/Net Banking App Usage</label>
+                    <select id="upiFrequency">
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Rarely">Rarely</option>
+                        <option value="Never">Never</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="portalAccess">3.2 Method of Accessing Gram Sachivalayam/MeeSeva Portals</label>
+                    <select id="portalAccess">
+                        <option value="Self">Self</option>
+                        <option value="MeeSeva Center">MeeSeva Center</option>
+                        <option value="Volunteer/Gram Sachivalayam">Volunteer/Gram Sachivalayam</option>
+                        <option value="Friends/Family">Friends/Family</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>3.3 Awareness of Student Scholarship & State Welfare Online Portals</label>
+                    <label class="checkbox-label"><input type="checkbox" name="welfarePortals" value="Jagananna Amma Vodi"> Jagananna Amma Vodi</label>
+                    <label class="checkbox-label"><input type="checkbox" name="welfarePortals" value="Vidya Deevena"> Vidya Deevena</label>
+                    <label class="checkbox-label"><input type="checkbox" name="welfarePortals" value="YSR Pension Kanuka"> YSR Pension Kanuka</label>
+                    <label class="checkbox-label"><input type="checkbox" name="welfarePortals" value="None"> None of these</label>
+                </div>
+            </div>
+
+            <!-- SECTION 4: VULNERABILITY & CYBER SAFETY AUDIT -->
+            <div class="form-section" id="section-4">
+                <h4>SECTION 4: VULNERABILITY & CYBER SAFETY AUDIT</h4>
+
+                <div class="input-group">
+                    <label>4.1 Awareness of Screen-Sharing Apps (e.g., AnyDesk) Fraud</label>
+                    <label class="radio-label"><input type="radio" name="screenShareAwareness" value="Fully Aware"> Fully Aware</label>
+                    <label class="radio-label"><input type="radio" name="screenShareAwareness" value="Partially Aware"> Partially Aware</label>
+                    <label class="radio-label"><input type="radio" name="screenShareAwareness" value="Not Aware" checked> Not Aware</label>
+                </div>
+
+                <div class="input-group">
+                    <label for="spamFrequency">4.2 Frequency of Receiving Spam Calls/Phishing Links (WhatsApp/SMS)</label>
+                    <select id="spamFrequency">
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Rarely">Rarely</option>
+                        <option value="Never">Never</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>4.3 Knowledge of immediate steps to freeze accounts or report to 1930</label>
+                    <label class="checkbox-label"><input type="checkbox" name="safetySteps" value="Call 1930"> Call 1930</label>
+                    <label class="checkbox-label"><input type="checkbox" name="safetySteps" value="Contact Bank"> Contact Bank</label>
+                    <label class="checkbox-label"><input type="checkbox" name="safetySteps" value="Use App to Freeze Account"> Use App to Freeze Account</label>
+                    <label class="checkbox-label"><input type="checkbox" name="safetySteps" value="None"> None of the above</label>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons Area -->
+            <div class="nav-buttons">
+                <button type="button" id="prevBtn" onclick="navigateStep(-1)" disabled>Previous</button>
+                <button type="button" id="nextBtn" onclick="navigateStep(1)">Next</button>
+                <button type="submit" id="submitBtn" class="hidden">Submit Survey Data</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
